@@ -1,0 +1,74 @@
+############################################
+# Secrets / environment files (IMPORTANT)
+############################################
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+
+############################################
+# Go (backend)
+############################################
+# Binaries / build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+*.prof
+
+# Coverage
+coverage.out
+*.coverprofile
+
+# Optional local build folders
+backend/bin/
+backend/tmp/
+backend/dist/
+
+# Temporary local test files we used (safe to ignore)
+backend/test_github.go
+backend/test_gemini.go
+
+############################################
+# Node / React (frontend)
+############################################
+node_modules/
+**/node_modules/
+
+# React build output
+frontend/build/
+frontend/dist/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+*.log
+
+############################################
+# OS junk
+############################################
+.DS_Store
+Thumbs.db
+
+############################################
+# IDE / editor settings
+############################################
+.vscode/
+.idea/
+*.swp
+
+############################################
+# Docker (optional)
+############################################
+*.tar
+
+############################################
+# Generated reports (optional)
+############################################
+reports/
+**/reports/
+*.pdf
