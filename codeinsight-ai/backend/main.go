@@ -1,9 +1,11 @@
-// main.go
 package main
 
 import (
 	"log"
 	"os"
+
+	"codeinsight-ai/backend/handlers"
+	"codeinsight-ai/backend/services"
 
 	"github.com/gin-contrib/cors"
 	"github.com/gin-gonic/gin"
@@ -11,38 +13,35 @@ import (
 )
 
 func main() {
-	// Load environment variables from .env file
-	err := godotenv.Load()
-	if err != nil {
+	if err := godotenv.Load(); err != nil {
 		log.Fatal("Error loading .env file")
 	}
 
-	// Create Gin router
 	router := gin.Default()
+	router.SetTrustedProxies(nil)
 
-	// Enable CORS (so React can talk to our backend)
 	router.Use(cors.New(cors.Config{
-		AllowOrigins:     []string{"http://localhost:3000"}, // React default port
+		AllowOrigins:     []string{"http://localhost:3000"},
 		AllowMethods:     []string{"GET", "POST"},
 		AllowHeaders:     []string{"Content-Type"},
 		AllowCredentials: true,
 	}))
 
-	// Simple test route
 	router.GET("/ping", func(c *gin.Context) {
-		c.JSON(200, gin.H{
-			"message": "pong",
-			"status":  "CodeInsight API is running!",
-		})
+		c.JSON(200, gin.H{"message": "pong", "status": "CodeInsight API is running!"})
 	})
 
-	// Get port from environment or use 8080
+	gh := services.NewGitHubService()
+	ai := services.NewGeminiService()
+	reviewHandler := handlers.NewReviewHandler(gh, ai)
+
+	router.POST("/api/review", reviewHandler.ReviewPR)
+
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
 	}
 
-	// Start server
-	log.Printf("🚀 Server starting on port %s...\n", port)
+	log.Printf("Server starting on port %s...\n", port)
 	router.Run(":" + port)
 }
