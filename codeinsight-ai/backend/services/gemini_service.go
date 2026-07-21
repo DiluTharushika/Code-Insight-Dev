@@ -15,9 +15,14 @@ type GeminiService struct {
 }
 
 func NewGeminiService() *GeminiService {
+	model := os.Getenv("GEMINI_MODEL")
+	if model == "" {
+		model = "gemini-flash-latest" // good default (available in your ListModels output)
+	}
+
 	return &GeminiService{
 		apiKey: os.Getenv("GEMINI_API_KEY"),
-		model:  "gemini-1.5-flash",
+		model:  model,
 	}
 }
 
@@ -39,10 +44,11 @@ func (s *GeminiService) Generate(ctx context.Context, prompt string) (string, er
 		return "", fmt.Errorf("gemini generate: %w", err)
 	}
 
-	if len(resp.Candidates) == 0 || resp.Candidates[0].Content == nil || len(resp.Candidates[0].Content.Parts) == 0 {
+	if len(resp.Candidates) == 0 ||
+		resp.Candidates[0].Content == nil ||
+		len(resp.Candidates[0].Content.Parts) == 0 {
 		return "", fmt.Errorf("empty response from gemini")
 	}
 
-	// Typically it's a text part
 	return fmt.Sprint(resp.Candidates[0].Content.Parts[0]), nil
 }
