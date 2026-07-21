@@ -217,6 +217,32 @@ function App() {
     }
   };
 
+  const downloadMarkdown = () => {
+    if (!result || result.warning) return;
+    const md = buildMarkdown(prUrl.trim(), result);
+    const blob = new Blob([md], { type: "text/markdown" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `pr-review-${shortenUrl(prUrl.trim()).replace(/[^\w-]+/g, "-")}.md`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  };
+
+  const downloadPDF = () => {
+    if (!result || result.warning) return;
+    document.body.classList.add("printing-report");
+    window.print();
+  };
+
+  useEffect(() => {
+    const cleanup = () => document.body.classList.remove("printing-report");
+    window.addEventListener("afterprint", cleanup);
+    return () => window.removeEventListener("afterprint", cleanup);
+  }, []);
+
   return (
     <div className="page" data-theme={theme}>
       <div className="bg-glow" />
@@ -328,6 +354,35 @@ function App() {
                       <button className="copy-btn" onClick={copyMarkdown}>
                         {copied ? "Copied ✓" : "Copy as Markdown"}
                       </button>
+                      <button className="copy-btn" onClick={downloadMarkdown}>
+                        Download .md
+                      </button>
+                      <button className="copy-btn copy-btn-primary" onClick={downloadPDF}>
+                        Download PDF
+                      </button>
+                    </div>
+
+                    <div className="print-header">
+                      <div className="print-header-brand">
+                        <Logo size={26} />
+                        <span>CodeInsight AI — PR Reviewer</span>
+                      </div>
+                      <div className="print-header-meta">
+                        <span>
+                          <strong>Repository:</strong> {shortenUrl(prUrl.trim())}
+                        </span>
+                        <span>
+                          <strong>PR URL:</strong> {prUrl.trim()}
+                        </span>
+                        <span>
+                          <strong>Generated:</strong>{" "}
+                          {new Date().toLocaleString(undefined, {
+                            dateStyle: "medium",
+                            timeStyle: "short",
+                          })}
+                        </span>
+                      </div>
+                      <hr className="print-header-rule" />
                     </div>
 
                     <section className="block fade-in" style={{ animationDelay: "0.05s" }}>
