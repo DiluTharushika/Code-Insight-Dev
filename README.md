@@ -1,4 +1,4 @@
-# 🚀 Code Insight Dev
+AI-Powered Pull Request Review Platform
 
 <div align="center">
 
