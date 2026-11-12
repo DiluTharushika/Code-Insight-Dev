@@ -1,358 +1,252 @@
-AI-Powered Pull Request Review Platform
-
 <div align="center">
 
-### 🤖 AI-Powered Pull Request Review & Code Analysis Platform
+# 🤖 AI-Powered Pull Request Review Platform
 
-Analyze any GitHub Pull Request using **Google Gemini Flash**, generate intelligent review reports, export them as **PDF** or **Markdown**, and improve code quality with actionable recommendations.
+### A Research Project on LLM-Assisted Code Review
 
-🌙 Dark Mode • ☀️ Light Mode • 📄 PDF Export • 📝 Markdown Export • 📋 Copy Report
+Exploring how **Google Gemini Flash** can analyze GitHub Pull Requests, assess code health, and generate actionable review reports for developers.
 
----
-
-![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)
-![Go](https://img.shields.io/badge/Go-1.24-00ADD8?style=for-the-badge&logo=go)
+![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black)
+![Go](https://img.shields.io/badge/Go-1.24-00ADD8?style=for-the-badge&logo=go&logoColor=white)
 ![Gin](https://img.shields.io/badge/Gin-Web_Framework-008ECF?style=for-the-badge)
-![Gemini](https://img.shields.io/badge/Google-Gemini_Flash-4285F4?style=for-the-badge&logo=google)
-![TailwindCSS](https://img.shields.io/badge/TailwindCSS-06B6D4?style=for-the-badge&logo=tailwindcss)
+![Gemini](https://img.shields.io/badge/Google-Gemini_Flash-4285F4?style=for-the-badge&logo=google&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![Status](https://img.shields.io/badge/Status-Research_Prototype-orange?style=for-the-badge)
 ![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
+
+🌙 Dark Mode &nbsp;•&nbsp; ☀️ Light Mode &nbsp;•&nbsp; 📄 PDF Export &nbsp;•&nbsp; 📝 Markdown Export &nbsp;•&nbsp; 📋 One-Click Copy
 
 </div>
 
 ---
 
-# 📖 Overview
+## 📑 Table of Contents
 
-**Code Insight Dev** is an AI-powered Pull Request Review platform designed to help developers understand the quality of their code before merging.
-
-Simply paste a **GitHub Pull Request URL**, and the system automatically analyzes the PR using the **Google Gemini Flash API**.
-
-The application generates a clean, structured review including:
-
-- 📋 Pull Request Summary
-- 📊 Code Health Score
-- ✅ Best Practices
-- ⚠️ Issues & Risks
-- 💡 AI Recommendations
-- 📝 Detailed Review Report
-
-Users can then:
-
-- 📄 Export reports as PDF
-- 📝 Export reports as Markdown
-- 📋 Copy the report with one click
-- 🌙 Switch between Dark & Light themes
+- [Abstract](#-abstract)
+- [Research Objectives](#-research-objectives)
+- [Methodology](#-methodology)
+- [System Architecture](#️-system-architecture)
+- [Features](#-features)
+- [Report Output](#-report-output)
+- [Tech Stack](#-tech-stack)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Limitations & Considerations](#️-limitations--considerations)
+- [Future Work](#-future-work)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Author](#-author)
 
 ---
 
-# ✨ Features
+## 🔬 Abstract
 
-## 🤖 AI Code Review
+Code review is essential for software quality, but it is time-consuming and depends on reviewers' availability and experience. This research project investigates how **large language models (LLMs)** can assist developers during the review process.
 
-- Analyze GitHub Pull Requests
-- AI-generated review using Gemini Flash
-- Human-friendly explanations
-- Instant feedback
+The platform takes a **GitHub Pull Request URL**, retrieves the pull request data and changed files through the GitHub API, and sends them to **Google Gemini Flash** for analysis. The result is a structured review report covering a summary of the changes, a code health rating, potential bugs and risks, performance and security suggestions, and a merge recommendation. Reports can be copied or exported as PDF and Markdown for team reviews and documentation.
 
----
-
-## 🔗 Pull Request URL Analysis
-
-Simply paste:
-
-```
-https://github.com/owner/repository/pull/123
-```
-
-The application automatically:
-
-- Fetches PR information
-- Reads changed files
-- Sends code to Gemini Flash
-- Generates an intelligent review report
+> 📌 **Status:** Ongoing research prototype. The goal is to study the practicality of AI-assisted review, not to replace human reviewers.
 
 ---
 
-## 📊 Smart Report Includes
+## 🎯 Research Objectives
 
-✅ Pull Request Summary
-
-✅ Code Quality Analysis
-
-✅ Code Health Status
-
-- 🟢 Healthy
-- 🟡 Needs Improvement
-- 🔴 Critical Issues
-
-✅ Bugs & Risks
-
-✅ Performance Suggestions
-
-✅ Security Recommendations
-
-✅ Best Practices
-
-✅ Overall Recommendation
+1. 🔍 Investigate how LLMs can analyze code changes in GitHub Pull Requests
+2. 🧱 Design a structured review format that is consistent, readable, and actionable
+3. 🛡️ Explore automated detection of code quality issues, security risks, and merge readiness
+4. 🧑‍💻 Study how AI feedback can improve the developer experience during code review
+5. 🚀 Build a working prototype to evaluate the approach end to end
 
 ---
 
-## 📄 Export Options
+## 🧪 Methodology
 
-Generate reports as:
-
-- 📄 PDF
-- 📝 Markdown (.md)
-
-Perfect for:
-
-- Documentation
-- Team Reviews
-- Project Records
-- Technical Reports
+| Stage | Description |
+|---|---|
+| 1️⃣ **Input** | The user provides a GitHub Pull Request URL |
+| 2️⃣ **Data Retrieval** | The Go/Gin backend fetches pull request details and changed files through the GitHub API |
+| 3️⃣ **AI Analysis** | The changes are sent to Google Gemini Flash with a review-focused prompt |
+| 4️⃣ **Report Generation** | The AI output is shaped into a structured report with defined sections |
+| 5️⃣ **Presentation & Export** | The React interface displays the report, which can be copied or exported as PDF or Markdown |
 
 ---
 
-## 📋 Copy Report
+## 🏗️ System Architecture
 
-Copy the complete AI-generated report to your clipboard with one click.
-
-Perfect for:
-
-- GitHub Comments
-- Slack
-- Teams
-- Documentation
-- Notion
-
----
-
-## 🌗 Beautiful UI
-
-✔ Modern Design
-
-✔ Responsive Layout
-
-✔ Dark Mode
-
-✔ Light Mode
-
-✔ Smooth User Experience
-
----
-
-# 🛠 Tech Stack
-
-## Frontend
-
-- ⚛ React
-- 🎨 Tailwind CSS
-- 📦 Axios
-- 🌙 Dark/Light Theme
-
-## Backend
-
-- 🐹 Go
-- 🍸 Gin Framework
-- 🤖 Google Gemini Flash API
-- REST API
-
----
-
-# ⚙️ How It Works
-
-```text
-Paste Pull Request URL
-          │
-          ▼
-Backend (Go + Gin)
-          │
-          ▼
-Fetch Pull Request Data
-          │
-          ▼
-Send Code to Gemini Flash
-          │
-          ▼
-AI Review & Analysis
-          │
-          ▼
-Generate Smart Report
-          │
-          ├────────► Copy Report
-          ├────────► Export PDF
-          └────────► Export Markdown
+```mermaid
+flowchart TD
+    A[👤 User pastes Pull Request URL] --> B[⚛️ React Frontend]
+    B --> C[🐹 Go + Gin Backend]
+    C --> D[🐙 GitHub API: PR data and changed files]
+    D --> C
+    C --> E[🤖 Google Gemini Flash: AI review and analysis]
+    E --> C
+    C --> F[📝 Structured review report]
+    F --> B
+    B --> G[📋 Copy]
+    B --> H[📄 Export PDF]
+    B --> I[📝 Export Markdown]
 ```
 
 ---
 
-# 📷 Report Output
+## ✨ Features
 
-The generated report includes:
+### 🤖 AI Code Review
+- Analyze any public GitHub Pull Request from its URL
+- AI-generated review using Google Gemini Flash
+- Clear, human-friendly explanations
 
-## 📝 Pull Request Summary
+### 📤 Export & Share
+- 📄 **PDF export** for team reviews and project records
+- 📝 **Markdown export** (`.md`) for documentation
+- 📋 **One-click copy** for GitHub comments, Slack, Teams, or Notion
 
-A concise explanation of what the PR changes.
-
----
-
-## 💚 Code Health
-
-Overall project health rating.
-
-Example:
-
-```
-🟢 Healthy
-```
-
-or
-
-```
-🟡 Needs Improvements
-```
+### 🎨 Modern User Interface
+- Responsive layout
+- 🌙 Dark mode and ☀️ Light mode
+- Clean, smooth user experience
 
 ---
 
-## ⚠ Issues Found
+## 📊 Report Output
 
-- Potential bugs
-- Code smells
-- Performance issues
-- Security concerns
-
----
-
-## 💡 AI Recommendations
-
-Suggestions to improve:
-
-- Readability
-- Performance
-- Maintainability
-- Best Practices
+| Section | Description |
+|---|---|
+| 📋 **Pull Request Summary** | A concise explanation of what the PR changes |
+| 💚 **Code Health** | 🟢 Healthy · 🟡 Needs Improvement · 🔴 Critical Issues |
+| ⚠️ **Bugs & Risks** | Potential bugs, code smells, and risky changes |
+| ⚡ **Performance Suggestions** | Ideas to improve efficiency |
+| 🔒 **Security Recommendations** | Possible security concerns |
+| ✅ **Best Practices** | Readability and maintainability guidance |
+| 🏁 **Final Recommendation** | ✔ Ready to Merge · ⚠ Needs Further Review |
 
 ---
 
-## ✅ Final Recommendation
+## 🛠 Tech Stack
 
-Example:
-
-> ✔ Ready to Merge
-
-or
-
-> ⚠ Needs Further Review
+| Layer | Technologies |
+|---|---|
+| **Frontend** | ⚛️ React · 🎨 Tailwind CSS · 📦 Axios · 🌗 Dark/Light Theme |
+| **Backend** | 🐹 Go · 🍸 Gin Framework · REST API |
+| **AI** | 🤖 Google Gemini Flash API |
+| **Integration** | 🐙 GitHub API |
 
 ---
 
-# 🚀 Installation
+## 🚀 Getting Started
 
-## Clone Repository
+### Prerequisites
+- Node.js and npm
+- Go
+- A Google Gemini API key
+
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/yourusername/Code-Insight-Dev.git
+git clone https://github.com/DiluTharushika/ai-powered-pull-request-review-platform.git
+cd ai-powered-pull-request-review-platform
 ```
 
-## Frontend
+### 2. Configure environment variables
+
+Create a `.env` file in the backend folder:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+> 🔐 Never commit your `.env` file or API keys to GitHub.
+
+### 3. Run the backend
+
+```bash
+cd backend
+go mod tidy
+go run main.go
+```
+
+### 4. Run the frontend
 
 ```bash
 cd frontend
-
 npm install
-
 npm run dev
 ```
 
 ---
 
-## Backend
-
-```bash
-cd backend
-
-go mod tidy
-
-go run main.go
-```
-
----
-
-# 🔑 Environment Variables
-
-Create a `.env` file.
-
-```env
-GEMINI_API_KEY=YOUR_API_KEY
-```
-
----
-
-# 📁 Project Structure
+## 📁 Project Structure
 
 ```
-Code-Insight-Dev
-
-├── frontend
-│
-├── backend
-│
-├── reports
-│
-├── docs
-│
+ai-powered-pull-request-review-platform
+├── frontend   # React + Tailwind CSS user interface
+├── backend    # Go + Gin API and AI integration
+├── reports    # Sample generated reports
+├── docs       # Documentation
 └── README.md
 ```
 
 ---
 
-# 🎯 Future Improvements
+## ⚠️ Limitations & Considerations
 
-- 🔥 GitHub OAuth Login
-- 🤖 Multi-AI Model Support
-- 📈 PR Analytics Dashboard
-- 📊 Charts & Metrics
-- 📌 Review History
-- 🔔 Notifications
-- 🌍 Multi-language Support
-- 🧠 AI Chat Assistant for Pull Requests
-- 🚀 Deployment Support
-- ⭐ Team Collaboration
+- 🧠 AI-generated reviews can be inaccurate or incomplete, so they should support human review, not replace it
+- 📏 Very large Pull Requests may exceed the model's input limits
+- 🔒 Code sent for analysis is processed by an external AI service, so avoid using private or sensitive repositories without proper approval
+- 🎯 Review quality depends on the prompt design and the context provided to the model
 
 ---
 
-# 🤝 Contributing
+## 🔭 Future Work
 
-Contributions are always welcome!
-
-Feel free to:
-
-- Fork the repository
-- Create a feature branch
-- Commit your changes
-- Open a Pull Request
+- [ ] 🔐 GitHub OAuth login
+- [ ] 🤖 Multi-AI model support and comparison
+- [ ] 🔎 Deeper contextual code analysis for better review accuracy
+- [ ] 📈 PR analytics dashboard with charts and metrics
+- [ ] 📌 Review history
+- [ ] 🔔 Notifications
+- [ ] 🌍 Multi-language support
+- [ ] 🧠 AI chat assistant for Pull Requests
+- [ ] 🚀 Deployment support
+- [ ] 👥 Team collaboration
 
 ---
 
-# 📄 License
+## 🤝 Contributing
+
+Contributions and research ideas are welcome! 🎉
+
+1. 🍴 Fork the repository
+2. 🌿 Create a feature branch: `git checkout -b feature/your-feature`
+3. 💾 Commit your changes: `git commit -m "Add your feature"`
+4. 🚀 Push to your branch: `git push origin feature/your-feature`
+5. 🔁 Open a Pull Request
+
+---
+
+## 📄 License
 
 This project is licensed under the **MIT License**.
 
 ---
 
-# 👩‍💻 Author
+## 👩‍💻 Author
 
 **Dilu Tharushika**
+Software Engineer | TypeScript · React · Go
 
-💼 Full Stack Developer
+🌐 Passionate about building AI-powered developer tools with modern web technologies.
 
-🌐 Passionate about building AI-powered developer tools using modern web technologies.
+[![GitHub](https://img.shields.io/badge/GitHub-DiluTharushika-181717?style=flat&logo=github)](https://github.com/DiluTharushika)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-dilutharushika-0A66C2?style=flat&logo=linkedin)](https://linkedin.com/in/dilutharushika)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-blueviolet?style=flat)](https://dilutharushika.github.io/my-portfolio/)
 
 ---
 
 <div align="center">
 
-### ⭐ If you found this project useful, please consider giving it a Star!
+⭐ If you find this research useful, please consider giving it a star! ⭐
 
 Made with ❤️ using **Go**, **Gin**, **React**, and **Google Gemini Flash**
 
